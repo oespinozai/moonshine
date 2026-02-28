@@ -1,0 +1,76 @@
+{
+  "id": "hope-model-router",
+  "name": "Moonshine",
+  "description": "Moonshine: the 3am solution to a headache. Routes prompts to best-fit models via before_model_resolve.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "logPath": {
+        "type": "string"
+      },
+      "defaultProvider": {
+        "type": "string"
+      },
+      "routes": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "main": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              }
+            }
+          },
+          "builder": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              }
+            }
+          },
+          "architect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "Enable Router"
+    },
+    "logPath": {
+      "label": "Router Log Path",
+      "help": "Where routing decisions are appended in JSONL."
+    },
+    "defaultProvider": {
+      "label": "Default Provider",
+      "help": "Optional provider override for all routes (for example openai, openai-compatible, github-copilot)."
+    }
+  }
+}
